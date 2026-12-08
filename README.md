@@ -89,7 +89,7 @@ qemu-system-x86_64 -m 2048 -cdrom caio-os1.1-2026.10.29.iso -boot d
 
 ## Requisitos
 
-- Arquitetura **x86_64** ou **ARM64**;
+- Arquitetura **x86_64**;
 - conhecimento básico de linha de comando;
 - acesso root para instalação e configuração inicial;
 - para testes, um ambiente de desenvolvimento ou máquina virtual.
