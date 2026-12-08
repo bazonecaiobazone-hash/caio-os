@@ -1,98 +1,134 @@
-# CAIO-OS
+<p align="center">
+  <img src="1000067880-removebg-preview.png" alt="CAIO-OS" width="220">
+</p>
 
-Sistema operacional modular baseado em Debian, pensado para uso em linha de comando com uma interface simples, leve e fácil de manter.
+<h1 align="center">CAIO-OS</h1>
 
-## Visão geral
+<p align="center">
+  Um sistema operacional modular, leve e baseado em Debian,<br>
+  pensado para a linha de comando.
+</p>
 
-O CAIO-OS é um projeto pessoal de uma pessoa, criado para unir os princípios do Debian com uma arquitetura modular, focada em simplicidade, confiabilidade e controle total sobre o sistema.
+<p align="center">
+  <a href="https://github.com/bazonecaiobazone-hash/caio-os/releases/tag/v1.1"><strong>⬇️ Baixar a ISO — versão 1.1</strong></a>
+</p>
 
-Ele foi pensado para funcionar em ambientes de uso diário, servidores leves e estações de trabalho minimalistas, sem depender de interfaces gráficas pesadas.
+---
 
-## Objetivos
+## Sobre
 
-- Basear-se em Debian para estabilidade e compatibilidade;
-- Oferecer um ambiente CLI eficiente e direto;
-- Estruturar o sistema em módulos independentes;
-- Facilitar manutenção e personalização por parte de um único responsável;
-- Prover uma interface simples, sem excesso de camadas visuais;
-- Permitir expansão gradual conforme novas necessidades surgirem.
+O **CAIO-OS** é um sistema operacional modular baseado em **Debian**, criado para quem quer um ambiente simples, leve e fácil de manter, sem depender de interfaces gráficas pesadas.
 
-## Principais características
+Ele é pensado para:
 
-### 1. Base Debian
+- uso diário em máquinas modestas;
+- servidores leves;
+- estações de trabalho minimalistas;
+- hardware antigo;
+- setups dedicados e testes em máquina virtual.
 
-O sistema utiliza a base do Debian, aproveitando a robustez do gerenciamento de pacotes, compatibilidade e documentação ampla do ecossistema Linux.
+A proposta é montar o sistema por **módulos independentes** — você adiciona, remove ou atualiza apenas o que realmente usa.
 
-### 2. Arquitetura modular
+## Download
 
-Os componentes principais podem ser adicionados, removidos ou atualizados de forma independente, como:
+A primeira versão pública já está disponível:
 
-- núcleo e serviços essenciais;
-- utilitários do sistema;
-- módulos de rede;
-- drivers e suporte de hardware;
-- ferramentas de administração;
-- interfaces simples de uso e automação.
+| Versão | Data | Arquivo | Tamanho |
+|---|---|---|---|
+| **1.1** | 29/10/2026 | [`caio-os1.1-2026.10.29.iso`](https://github.com/bazonecaiobazone-hash/caio-os/releases/download/v1.1/caio-os1.1-2026.10.29.iso) | 1,14 GB |
 
-### 3. Interface CLI simples
+Todas as versões ficam na página de [Releases](https://github.com/bazonecaiobazone-hash/caio-os/releases).
 
-A interação com o sistema prioriza a linha de comando, com comandos claros e organização funcional. A intenção é manter o uso fácil mesmo para quem não deseja depender de ambientes gráficos pesados.
+### Verifique o download (SHA-256)
 
-### 4. Foco em operação leve
+Antes de instalar, confira se o arquivo baixado está íntegro:
 
-O projeto busca um sistema enxuto, com poucos recursos desnecessários, ideal para hardware antigo, servidores simples e setups dedicados.
+```
+c8a289113ba86a28cdb85dde7ec2e256c1105bf03d51b486b072c172d17b48e4  caio-os1.1-2026.10.29.iso
+```
 
-### 5. Desenvolvimento pessoal
+No Linux:
 
-Esse sistema foi criado por uma pessoa, com foco em autonomia e continuidade de desenvolvimento, mantendo a estrutura acessível e fácil de evoluir sem depender de grandes equipes.
+```bash
+sha256sum caio-os1.1-2026.10.29.iso
+```
+
+No Windows (PowerShell):
+
+```powershell
+Get-FileHash .\caio-os1.1-2026.10.29.iso -Algorithm SHA256
+```
+
+O resultado precisa ser igual ao código acima.
+
+## Como testar
+
+> ⚠️ **Recomendação:** teste primeiro em uma máquina virtual. Faça backup dos seus arquivos antes de instalar em hardware real.
+
+### Opção 1 — Máquina virtual (recomendado para conhecer)
+
+1. Baixe a ISO na página de [Releases](https://github.com/bazonecaiobazone-hash/caio-os/releases).
+2. Crie uma máquina virtual no VirtualBox, VMware ou QEMU (tipo: Linux / Debian 64-bit).
+3. Anexe a ISO como unidade óptica virtual.
+4. Inicie a VM e siga o processo de boot/instalação.
+
+Com QEMU, por exemplo:
+
+```bash
+qemu-system-x86_64 -m 2048 -cdrom caio-os1.1-2026.10.29.iso -boot d
+```
+
+### Opção 2 — Pendrive bootável
+
+1. Baixe a ISO.
+2. Grave a imagem em um pendrive com uma ferramenta como [Ventoy](https://www.ventoy.net/), [Rufus](https://rufus.ie/) ou [balenaEtcher](https://etcher.balena.io/).
+3. Reinicie o computador e abra o menu de boot (geralmente `F12`, `F8`, `Esc` ou `Del`, dependendo da placa-mãe).
+4. Selecione o pendrive e inicie pelo CAIO-OS.
+
+> **Atenção:** gravar a ISO apaga o conteúdo do pendrive. Confira o dispositivo selecionado antes de confirmar.
 
 ## Requisitos
 
-- Sistema baseado em Debian ou derivado;
-- Arquitetura compatível com x86_64 ou ARM64;
-- Acesso root para instalação e configuração inicial;
-- Conhecimento básico de linha de comando;
-- Preferencialmente, ambiente de desenvolvimento ou VM para testes.
+- Arquitetura **x86_64** ou **ARM64**;
+- conhecimento básico de linha de comando;
+- acesso root para instalação e configuração inicial;
+- para testes, um ambiente de desenvolvimento ou máquina virtual.
 
-## Módulos esperados
+## Características
 
-- Sistema base
-- Rede e DNS
-- Armazenamento
-- Segurança e firewall
-- Serviços locais
-- Gerenciamento de usuários
-- Utilitários de manutenção
-- Shell e helpers simples
+- **Base Debian** — estabilidade, compatibilidade e o ecossistema de pacotes do Debian;
+- **Arquitetura modular** — componentes que podem ser adicionados, removidos ou atualizados de forma independente;
+- **Interface de linha de comando** simples e direta;
+- **Sistema enxuto** — poucos recursos desnecessários rodando;
+- **Foco em segurança** — permissões mínimas, serviços configurados com cuidado, controle de usuários e grupos, atualizações regulares e monitoramento simples de logs e recursos.
 
-## Segurança
+## Módulos
 
-O CAIO-OS prioriza boas práticas de segurança, como:
+Os módulos previstos para o CAIO-OS incluem:
 
-- permissões mínimas;
-- configuração cuidadosa de serviços;
-- controle de usuários e grupos;
-- atualização regular do sistema;
-- monitoramento simples de logs e recursos.
+- [ ] Sistema base
+- [ ] Rede e DNS
+- [ ] Armazenamento
+- [ ] Segurança e firewall
+- [ ] Serviços locais
+- [ ] Gerenciamento de usuários
+- [ ] Utilitários de manutenção
+- [ ] Shell e helpers simples
 
-## Desenvolvimento
+## Status do projeto
 
-Como projeto pessoal, o desenvolvimento é simples, direto e orientado por necessidades reais do ambiente em que será usado.
+O CAIO-OS é um projeto pessoal, desenvolvido de forma simples e orientado por necessidades reais: identificar uma necessidade, implementar com foco em simplicidade, validar em ambiente de testes, documentar e publicar a melhoria.
 
-A evolução do sistema pode seguir este fluxo:
+A **versão 1.1** é o primeiro lançamento público, com ISO disponível para download e testes.
 
-- identificar necessidade de um módulo;
-- implementar a funcionalidade com foco em simplicidade;
-- validar em ambiente de testes;
-- documentar uso e confiabilidade;
-- publicar melhorias no repositório.
+## Contribuindo
+
+Encontrou um problema ou tem uma sugestão?
+
+1. Abra uma [issue](https://github.com/bazonecaiobazone-hash/caio-os/issues) descrevendo o que aconteceu;
+2. Se for um bug, inclua a versão da ISO, seu hardware (ou VM) e os passos para reproduzir;
+3. Ideias de módulos e melhorias também são bem-vindas.
 
 ## Licença
 
-Este projeto está sujeito à licença escolhida pelo mantenedor do repositório. Verifique o arquivo LICENSE antes de uso e distribuição.
-
-## Observações finais
-
-CAIO-OS é uma proposta de sistema operacional modular, prático e enxuto, voltado para quem valoriza Debian, terminal e simplicidade. Seu foco principal é oferecer uma base sólida para uso com finalidade prática, leve e funcional.
-
-Se você deseja um sistema minimalista, funcional e personalizado, este projeto segue esse caminho.
+A licença do projeto ainda será definida pelo mantenedor. Antes de usar ou redistribuir, verifique os termos publicados neste repositório.
