@@ -131,4 +131,4 @@ Encontrou um problema ou tem uma sugestão?
 
 ## Licença
 
-A licença do projeto ainda será definida pelo mantenedor. Antes de usar ou redistribuir, verifique os termos publicados neste repositório.
+Este projeto é distribuído sob a [GNU General Public License v3.0](LICENSE) (GPL-3.0). Você pode usar, copiar, modificar e redistribuir o CAIO-OS, desde que versões modificadas redistribuídas também sejam publicadas sob a GPL-3.0, com o código-fonte disponível.
